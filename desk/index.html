@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>우리집 알뜰 보험비서 · 접수함</title>
+<style>
+*{box-sizing:border-box}body{background:#eef3f9;color:#153559;margin:0;font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;word-break:keep-all}header{background:#102946;color:white;padding:32px 5% 52px}main,header div{max-width:750px;margin:auto}h1{margin:4px 0;font-size:28px}header b{color:#ffdc91}main{width:92%;margin-top:-30px;padding-bottom:60px}section,article{border-radius:18px;background:white;padding:20px;margin-bottom:14px;border:1px solid #dde6f0}button,input{font:inherit;border-radius:10px;padding:11px;border:1px solid #c6d2e1;max-width:100%}button{background:#15385f;color:white;font-weight:bold;cursor:pointer}button:disabled{opacity:.5}button.gold{background:#ffdb92;color:#122c4e;border-color:transparent}button.light{background:#f4f7fc;color:#294b71}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}small{font-size:14px;color:#526885}h2{font-size:20px;margin:8px 0}p{margin:7px 0}#msg{background:#fff2d7;color:#804e10;padding:12px;border-radius:10px;margin:12px 0}#msg:empty{display:none}summary{cursor:pointer;font-weight:bold}details{margin:12px 0}article{border-left:5px solid #d39b3c}article button{width:100%}#account{margin-top:12px}
+.contact{padding:14px;background:#f0f5fa;border-radius:12px;margin:10px 0;overflow-wrap:anywhere}.number{font-size:23px;letter-spacing:.01em;display:block;color:#0b315e;font-weight:750}.dial{display:block;text-align:center;text-decoration:none;background:#086657;color:white;font-weight:700;border-radius:10px;padding:12px;margin-top:10px;width:100%}summary{padding:10px 0;color:#16477c}article>button{background:white;color:#885050;border-color:#e6d4d4;font-size:14px}.flex button{flex:1 1 40%}#enable{flex-basis:100%;order:-1}
+</style><header><div><b>우리집 알뜰 보험비서</b><h1>상담 접수함</h1><span id="mode">관리자 전용</span></div></header>
+<main><section><form id="login"><label>관리자 암호<br><input id="code" type="password" autocomplete="current-password" required></label> <button>열기</button></form>
+<div id="controls" hidden><div class="flex"><button id="reload">새로고침</button><button id="enable" class="gold">갤럭시 알림 연결</button><button id="off" class="light">알림 해제</button><button id="logout" class="light">로그아웃</button></div>
+<p id="account">상담이 끝나거나 고객이 철회하면 해당 신청을 삭제하세요.</p><small>알림은 연결한 기기 한 대로만 전송됩니다. 로그아웃 후에도 수신됩니다.</small></div>
+<div role="status" id="msg"></div></section><div id="items"></div></main>
+<script>
+const demo=false,$=id=>document.getElementById(id);
+let key='',examples=[{name:'예시고객',phone:'01000000000',topics:['종합보장 점검'],channel:'신청서',slot:'오후',created:new Date().toISOString(),alerted:true,id:1},{name:'체험고객',phone:'01000000000',topics:['기존 보험 리모델링'],channel:'챗봇',slot:'오전',created:new Date().toISOString(),alerted:false,id:2}];
+function lock(){$('items').replaceChildren();$('controls').hidden=true;$('login').hidden=false;$('code').value=''}
+async function api(action,extra={}){
+ if(demo){if(action==='done')examples=examples.filter(r=>r.id!==extra.id);return {rows:examples}}
+ const res=await fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(14000)});
+ if(res.status===401){lock();throw Error('관리자 암호를 확인하고 다시 로그인하세요.')}
+ if(!res.ok)throw Error('서버 연결 또는 설정을 확인하세요. 요청을 마치지 못했습니다.');
+ return res.json()
+}
+const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+async function work(fn){$('msg').textContent='';try{await fn()}catch(e){$('msg').textContent=e.message}}
+async function list(offset=0){
+ const data=await api('list',{offset});key=data.key;
+ $('mode').textContent=demo?'가상 고객 미리보기 · 새로고침하면 복원됩니다.':data.live?'고객 접수 중':'실제 접수 꺼짐';
+ $('login').hidden=true;$('controls').hidden=false;
+ $('items').replaceChildren(node('h2',offset?'이전 신청 · '+(offset/100+1)+'페이지':'상담 신청 '+data.rows.length+'건'+(data.more?' 이상':'')));
+ for(const r of data.rows){
+ const a=node('article',''),d=node('details',''),b=node('button','신청 삭제');
+ a.append(node('small',new Date(r.created).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' · '+r.channel),node('h2',r.topics.join(' · ')),node('p','희망 시간 '+r.slot+'　/　'+(r.alerted?'푸시 서버 접수':'푸시 접수 미확인')));
+ const contact=node('div',''),number=node('span',r.phone.replace(/(\d{3})(\d{4})(\d{4})/,'$1-$2-$3'));
+ contact.className='contact';number.className='number';
+ const call=node(demo?'button':'a','전화 걸기');call.className='dial';
+ if(demo){call.onclick=()=>{call.textContent='예시 번호로는 연결되지 않아요'}}else{call.href='tel:'+r.phone}
+ contact.append(node('strong',r.name+' 님'),number,call);
+ d.append(node('summary','이름·전화번호 보기'),contact);
+ d.ontoggle=()=>{if(d.open)document.querySelectorAll('details[open]').forEach(other=>{if(other!==d)other.open=false})};
+  b.onclick=()=>work(async()=>{if(confirm('이 신청을 접수함에서 삭제할까요? 삭제하면 복구할 수 없습니다.')){await api('done',{id:r.id});await list();$('msg').textContent='접수함에서 삭제했습니다.'}});
+ a.append(d,b);$('items').append(a)
+ }
+ for(const [text,next] of [['최근 신청',offset-100],['이전 신청',offset+100]]){
+ if(next<0||next>offset&&!data.more)continue;
+ const btn=node('button',text);btn.onclick=()=>work(async()=>{await list(next);window.scrollTo(0,0)});$('items').append(btn)
+ }
+}
+$('login').onsubmit=e=>{e.preventDefault();work(async()=>{await api('login',{code:$('code').value});$('code').value='';await list()})};
+$('reload').onclick=()=>work(()=>list());
+$('logout').onclick=()=>work(async()=>{if(demo){location.reload();return}await api('logout');lock()});
+$('enable').onclick=()=>work(async()=>{
+ if(demo){$('msg').textContent='미리보기에서는 기기가 등록되지 않습니다.';return}
+ if(!confirm('기존 알림 기기를 이 휴대폰으로 교체하고 테스트 알림을 보낼까요?'))return;
+ if(await Notification.requestPermission()!=='granted')throw Error('Chrome의 알림 권한을 확인하세요.');
+ await navigator.serviceWorker.register('./sw.js');const reg=await navigator.serviceWorker.ready;
+ if(reg.scope!==new URL('./',location.href).href)throw Error('알림 영역 확인 실패');
+ const device=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))});
+ const r=await api('device',{device});$('msg').textContent=r.sent?'테스트 발송 요청 완료 · 알림창에서 확인하세요.':'테스트 발송 실패 · 기기와 서버 설정을 확인하세요.'
+});
+$('off').onclick=()=>work(async()=>{if(demo){$("msg").textContent="미리보기에서는 기기가 연결되지 않습니다.";return}if(confirm('등록한 기기의 수신을 중단할까요?')){await api('off');const reg=await navigator.serviceWorker?.getRegistration('./');await (await reg?.pushManager.getSubscription())?.unsubscribe();$('msg').textContent='등록을 해제했습니다.'}});
+if(demo){$("logout").hidden=true;work(()=>list())}else{lock();list().catch(e=>{lock();if(!e.message.includes('관리자 암호')){$('login').hidden=true;$('msg').textContent='현재 접수함에 연결할 수 없습니다. 서버 설정 또는 네트워크를 확인한 뒤 새로고침해 주세요.'}});window.addEventListener('pagehide',lock);document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('details').forEach(d=>d.open=false)});setTimeout(()=>{lock();location.reload()},3600000)}
+</script></html>

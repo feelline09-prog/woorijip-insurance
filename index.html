@@ -2559,7 +2559,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
           </p>
         </div>
 
-        <p class="mb-4 text-slate-600">미리보기에서는 예시 정보만 입력해 주세요.</p><form id="leadCaptureForm" onsubmit="handleLeadSubmit(event)" class="space-y-4">
+        <p id="readyMsg" role="status" class="mb-4 text-slate-600">현재 온라인 상담 접수를 준비하고 있습니다.</p><form id="leadCaptureForm" onsubmit="handleLeadSubmit(event)" class="space-y-4"><fieldset disabled id="intakeFields" class="space-y-4" style="min-width:0">
           <!-- 관심 분야 선택 칩 -->
           <div>
             <label class="block text-[15.5px] font-extrabold text-brandNavy mb-2">
@@ -2599,26 +2599,26 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
             />
           </div>
 
-          <!-- 생년월일 (6자리) -->
-          <div>
-            <label for="leadBirth6" class="block text-[15.5px] font-extrabold text-brandNavy mb-1.5">
-              생년월일 (6자리) <span class="text-rose-600">*</span>
-            </label>
-            <input
-              type="text"
-              id="leadBirth6"
-              name="leadBirth6"
-              inputmode="numeric"
-              required
-              maxlength="6"
-              oninput="handleBirth6Input(this)"
-              placeholder="예: 810929"
-              class="w-full px-4 py-3.5 rounded-xl border border-slate-300 text-[16.5px] bg-brandBg/60 focus:bg-white focus:outline-none focus:border-brandNavy focus:ring-2 focus:ring-[#0F223D]/15 transition"
-            />
-            <p id="leadBirthPreview" class="text-[13.5px] font-semibold text-brandNavy mt-1.5 bg-brandBg px-3 py-1.5 rounded-lg border border-slate-200">
-              입력 예시: 810929 → 81년 09월 29일
-            </p>
-          </div>
+<div><label>상담 희망 시간 <select style="padding:8px;border:1px solid #ccd6e0;border-radius:10px" id="formSlot"><option>시간 무관</option><option>오전</option><option>오후</option><option>저녁</option></select></label></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
           <!-- 연락처 -->
           <div>
@@ -2663,10 +2663,10 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
               </div>
 
               <div id="privacyDetailBox" class="hidden mt-3 pt-3 border-t border-slate-200 text-[13px] text-slate-600 leading-[1.6] space-y-1">
-                <p><strong>· 수집·이용 주체:</strong> 우리집 알뜰 보험비서</p>
-                <p><strong>· 수집·이용 목적:</strong> 무료 보장 분석 제공, 본인인증 안내 및 맞춤 상담 진행</p>
-                <p><strong>· 수집 항목:</strong> 성함, 생년월일(6자리), 연락처, 관심 분야</p>
-                <p><strong>· 보유 및 이용 기간:</strong> 상담 완료 및 목적 달성 후 지체 없이 파기 (관계 법령 보존 기간 제외)</p>
+
+
+
+
               </div>
             </div>
           </div>
@@ -2686,7 +2686,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
           >
             <span>💬 카톡형 챗봇으로 10초 만에 문의하기</span>
           </button>
-        </form>
+</fieldset></form>
       </div>
     </section>
 
@@ -2770,13 +2770,13 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       <div id="chatControlsArea" class="bg-white border-t border-slate-200 p-3.5 shrink-0 space-y-2.5">
         <div id="chatQuickReplies" class="flex flex-col gap-2"></div>
 
-        <div id="chatPrivacyConsentBox" class="hidden bg-brandBg border border-slate-200 rounded-xl p-3 text-[13px] text-slate-700">
+        <div id="chatPrivacyConsentBox" class="hidden bg-brandBg border border-slate-200 rounded-xl p-3 text-[13px] text-slate-700"><div><label>상담 희망 시간 <select style="padding:8px;border:1px solid #ccd6e0;border-radius:10px" id="chatSlot"><option>시간 무관</option><option>오전</option><option>오후</option><option>저녁</option></select></label></div>
           <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-brandNavy">✓ 상담 접수 시 개인정보 수집·이용에 동의합니다</span>
+<label><input id="chatConsent" type="checkbox"> [필수] 개인정보 수집·이용 동의</label>
             <button type="button" onclick="toggleChatPrivacyDetail()" class="underline text-slate-600 font-bold shrink-0">내용</button>
           </div>
           <p id="chatPrivacyDetailText" class="hidden mt-2 pt-2 border-t border-slate-200 text-[12.5px] leading-[1.55]">
-            수집항목: 관심분야, 연령/생년월일, 성함, 연락처 / 목적: 무료 보장 분석, 본인인증 안내 및 맞춤 상담 진행 / 보유기간: 목적 달성 후 지체 없이 파기
+
           </p>
         </div>
 
@@ -2811,9 +2811,9 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
         </svg>
       </div>
 
-      <h3 class="text-[22px] font-extrabold text-brandNavy mb-2.5">신청 화면 미리보기!</h3>
+      <h3 class="text-[22px] font-extrabold text-brandNavy mb-2.5">상담 신청이 접수됐습니다.</h3>
       <p class="text-[16px] text-slate-700 leading-[1.65] mb-4">
-미리보기용으로 실제 상담 신청이나 저장은 이루어지지 않습니다.
+선택하신 시간대를 참고해 연락드릴게요.
       </p>
 
       <div id="confirmSummaryBox" class="text-left text-[14.5px] bg-brandBg rounded-2xl p-4 border border-slate-200 text-slate-800 space-y-1.5 mb-5"></div>
@@ -2842,7 +2842,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
 
   <script>
     const CONFIG = {
-      PREVIEW: true, WEBHOOK_URL: "",
+
       KAKAO_CHANNEL_URL: ""
     };
 
@@ -2856,21 +2856,21 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       }, 3200);
     }
 
-    function formatBirth6(raw) {
-      const digits = raw.replace(/[^0-9]/g, "").slice(0, 6);
-      if (digits.length !== 6) return "";
-      return `${digits.slice(0, 2)}년 ${digits.slice(2, 4)}월 ${digits.slice(4, 6)}일`;
-    }
 
-    function handleBirth6Input(input) {
-      const digits = input.value.replace(/[^0-9]/g, "").slice(0, 6);
-      input.value = digits;
-      const preview = document.getElementById("leadBirthPreview");
-      const formatted = formatBirth6(digits);
-      preview.textContent = formatted
-        ? `확인: ${digits} (${formatted})`
-        : "입력 예시: 810929 → 81년 09월 29일";
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function formatPhoneNumber(raw) {
       const digits = raw.replace(/[^0-9]/g, "");
@@ -2892,24 +2892,54 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       return `${ampm} ${hours}:${minutes}`;
     }
 
-    async function sendLeadToWebhook(leadData) {
-      if (CONFIG.PREVIEW) return; // 시안에서는 개인정보 저장과 전송을 모두 건너뜁니다.
-      if (CONFIG.WEBHOOK_URL && CONFIG.WEBHOOK_URL.trim() !== "") {
-        await fetch(CONFIG.WEBHOOK_URL.trim(), {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(leadData)
-        });
-      }
 
-      const savedLeads = JSON.parse(localStorage.getItem("woorijip_insurance_leads") || "[]");
-      savedLeads.push({
-        ...leadData,
-        savedAt: new Date().toLocaleString("ko-KR")
-      });
-      localStorage.setItem("woorijip_insurance_leads", JSON.stringify(savedLeads));
-    }
+const el=id=>document.getElementById(id),pendingIds={};
+let consentVersion='';
+const validName=n=>/^[가-힣a-zA-Z][가-힣a-zA-Z .'-]{0,39}$/.test(n);
+async function initIntake(){
+ try{
+ const r=await fetch('/api/inbox',{cache:'no-store',signal:AbortSignal.timeout(9000)});
+ if(!r.ok)return;
+ const info=await r.json();
+ if(!info.notice||!info.version)return;
+ for(const id of ['privacyDetailBox','chatPrivacyDetailText']){
+ const box=el(id);box.textContent=info.notice;box.classList.remove('hidden');
+ box.style.cssText='max-height:130px;overflow:auto;white-space:normal';
+ }
+ el('privacyToggleBtn').textContent='접기';
+ el('readyMsg').textContent='상담을 원하는 시간대를 선택해 주세요.';
+ consentVersion=info.version;el('intakeFields').disabled=false;
+ }catch{}
+}
+initIntake();
+async function applyLead(channel,name,phone,topics,slot,agree){
+ if(!consentVersion||!agree)throw Error();
+ const body={action:'apply',channel,name,phone:phone.replace(/-/g,''),topics,slot,agree,version:consentVersion};
+ const fingerprint=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(body)))).toString();
+ const id=pendingIds[channel]?.hash===fingerprint?pendingIds[channel].id:crypto.randomUUID();
+ pendingIds[channel]={hash:fingerprint,id};
+ const r=await fetch('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,id}),signal:AbortSignal.timeout(18000)});
+ if(!r.ok||!(await r.json()).ok)throw Error();
+ delete pendingIds[channel];
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // 챗봇 로직
     const chatState = {
@@ -2946,7 +2976,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       return `**${birthInput}** 확인되었습니다! 😊\n연령과 기존 가입 내역에 맞춰 불필요한 지출은 줄이고 꼭 필요한 보장만 채울 수 있도록 **맞춤 구성으로 산출**해 유선으로 안내드리겠습니다.`;
     }
 
-    function openChatbot(preselectedTopic = "") {
+    function openChatbot(preselectedTopic = "") {if(!consentVersion)return showToast('온라인 상담 접수를 준비하고 있습니다.');
       const modal = document.getElementById("chatbotModal");
       modal.classList.remove("hidden");
 
@@ -2961,7 +2991,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       document.getElementById("chatbotModal").classList.add("hidden");
     }
 
-    function resetChatbot(preselectedTopic = "") {
+    function resetChatbot(preselectedTopic = "") {el('chatConsent').checked=false;el('chatSlot').selectedIndex=0;
       chatState.step = 1;
       chatState.interest = "";
       chatState.birthYear = "";
@@ -2999,7 +3029,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       const timeStr = getCurrentTimeStr();
       const wrapper = document.createElement("div");
 
-      const formattedHtml = htmlText
+      const formattedHtml = htmlText.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-extrabold text-brandNavy">$1</strong>')
         .replace(/\n/g, "<br />");
 
@@ -3120,12 +3150,12 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       addBotMessage(guideMsg, () => {
         chatState.step = 2;
         addBotMessage(
-          "**[2/4단계] 연령대 또는 생년월일(6자리)**을 알려주세요!\n아래 버튼을 누르시거나 **6자리 생년월일(예: 810929)**을 입력해 주세요.",
+"**[2/4단계] 연령대**를 선택해 주세요. 연령대는 이 화면에서만 사용합니다.",
           () => {
             renderStep2Buttons();
             setChatInputState({
-              enabled: true,
-              placeholder: "예: 810929 (생년월일 6자리 입력)",
+enabled:false,
+placeholder:"아래 연령대를 선택해 주세요",
               type: "text",
               maxLength: 15
             });
@@ -3161,11 +3191,11 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
 
     function handleStep2Birth(birthValue) {
       if (chatState.isBusy) return;
-      const digits = birthValue.replace(/[^0-9]/g, "");
-      const displayBirth = digits.length === 6 ? `${digits} (${formatBirth6(digits)})` : birthValue;
+const displayBirth=birthValue;
+
 
       chatState.birthYear = displayBirth;
-      chatState.historyLog.push(`연령/생년월일: ${displayBirth}`);
+
 
       document.getElementById("chatQuickReplies").innerHTML = "";
       setChatInputState({ enabled: false, placeholder: "잠시만 기다려 주세요..." });
@@ -3191,7 +3221,7 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
     }
 
     function handleStep3Name(nameValue) {
-      if(/[<>]/.test(nameValue)) return showToast("성함을 확인해 주세요.");
+if(!validName(nameValue))return showToast("성함을 확인해 주세요.");
       if (chatState.isBusy) return;
       chatState.name = nameValue;
       chatState.historyLog.push(`성함: ${nameValue}`);
@@ -3245,13 +3275,13 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       const formatted = formatPhoneNumber(rawPhone);
       const digitsOnly = formatted.replace(/[^0-9]/g, "");
 
-      if (digitsOnly.length < 10) {
-        showToast("올바른 휴대폰 번호 10~11자리를 입력해 주세요.");
+if(!/^010[0-9]{8}$/.test(digitsOnly)){
+showToast("010으로 시작하는 11자리를 확인해 주세요.");
         document.getElementById("chatTextInput").focus();
         return;
       }
 
-      chatState.phone = formatted;
+if(!el('chatConsent').checked)return showToast('개인정보 수집·이용에 동의해 주세요.');chatState.isBusy=true;      chatState.phone = formatted;
       chatState.historyLog.push(`연락처: ${formatted}`);
 
       document.getElementById("chatQuickReplies").innerHTML = "";
@@ -3259,35 +3289,35 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
       setChatInputState({ enabled: false, placeholder: "접수 처리 중입니다..." });
       appendMessageBubble("user", `${formatted} (개인정보 동의 완료)`);
 
-      const payload = {
-        source: "대화형 챗봇 위젯",
-        interest: chatState.interest,
-        birthYear: chatState.birthYear,
-        name: chatState.name,
-        phone: chatState.phone,
-        timestamp: new Date().toISOString(),
-        rawMessage: chatState.historyLog.join(" / ")
-      };
+try{await applyLead('챗봇',chatState.name,digitsOnly,[chatState.interest],el('chatSlot').value,true);
 
-      try {
-        await sendLeadToWebhook(payload);
+
+
+
+
+
+
+
+
+
+
         chatState.step = 5;
 
         addBotMessage(
-          `🎉 **${chatState.name} 님, 신청 화면 미리보기!**\n\n` +
+`🎉 **상담 신청이 접수됐습니다.**\n` +
           `📋 **접수 요약 내역**\n` +
           `· 관심 분야: **${chatState.interest}**\n` +
-          `· 연령/생년월일: **${chatState.birthYear}**\n` +
+
           `· 연락처: **${chatState.phone}**\n\n` +
-`미리보기입니다. 실제 신청이나 저장은 이루어지지 않습니다.`,
+`희망 시간대를 참고해 연락드릴게요.`,
           () => {
             renderStep5CompleteButtons();
-            setChatInputState({ enabled: false, placeholder: "상담 미리보기" });
+            setChatInputState({ enabled: false, placeholder: "접수 완료" });
           },
           420
         );
       } catch (error) {
-        console.error("Chatbot webhook error:", error);
+el('chatPrivacyConsentBox').classList.remove('hidden');
         addBotMessage("일시적인 전송 오류가 발생했습니다. 아래 버튼을 눌러 다시 시도해 주세요.", () => {
           renderStep4SubmitChip();
           setChatInputState({
@@ -3472,9 +3502,9 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
 
       const submitBtn = document.getElementById("leadSubmitBtn");
       const name = document.getElementById("leadName").value.trim();
-      if(/[<>]/.test(name)) return showToast("성함을 확인해 주세요.");
-      const birth6 = document.getElementById("leadBirth6").value.trim();
-      const birthFormatted = formatBirth6(birth6);
+if(!validName(name))return showToast("성함을 확인해 주세요.");
+
+
       const phone = document.getElementById("leadPhone").value.trim();
 
       const selectedTopicEls = document.querySelectorAll("#topicPillsContainer .topic-pill.is-selected");
@@ -3482,48 +3512,51 @@ document.querySelectorAll('.ages button').forEach(btn=>btn.onclick=()=>{
         ? Array.from(selectedTopicEls).map(el => el.getAttribute("data-value"))
         : ["종합보장 점검"];
 
-      if (birth6.length !== 6) {
-        showToast("생년월일 6자리(예: 810929)를 정확히 입력해 주세요.");
-        document.getElementById("leadBirth6").focus();
-        return;
-      }
+if(!el('privacyConsent').checked||submitBtn.disabled)return;
+if(!/^010[0-9]{8}$/.test(phone.replace(/-/g,''))){
+showToast('010으로 시작하는 11자리를 확인해 주세요.');
 
-      if (phone.replace(/[^0-9]/g, "").length < 10) {
-        showToast("정확한 연락처(10~11자리)를 입력해 주세요.");
+
+
+
+
+
+
         document.getElementById("leadPhone").focus();
         return;
       }
 
-      const payload = {
-        source: "랜딩페이지 간편 신청서",
-        interest: topics.join(", "),
-        name,
-        birth6,
-        birthFormatted,
-        birthYear: `${birth6} (${birthFormatted})`,
-        phone,
-        timestamp: new Date().toISOString(),
-        rawMessage: `[간편신청서] ${name} / ${birth6} (${birthFormatted}) / ${phone} / ${topics.join(", ")}`
-      };
+
+
+
+
+
+
+
+
+
+
+
 
       submitBtn.disabled = true;
       submitBtn.textContent = "분석 신청 접수 중...";
 
       try {
-        await sendLeadToWebhook(payload);
+await applyLead('신청서',name,phone,topics,el('formSlot').value,true);
+el('confirmSummaryBox').textContent=topics.join(' · ')+' / '+el('formSlot').value;
 
-        document.getElementById("confirmSummaryBox").innerHTML = `
-          <div><strong>· 성함:</strong> ${name}</div>
-          <div><strong>· 생년월일:</strong> ${birth6} (${birthFormatted})</div>
-          <div><strong>· 연락처:</strong> ${phone}</div>
-          <div><strong>· 관심 분야:</strong> ${topics.join(", ")}</div>
-        `;
+
+
+
+
+
+
 
         document.getElementById("confirmModal").classList.remove("hidden");
         document.getElementById("leadCaptureForm").reset();
-        document.getElementById("leadBirthPreview").textContent = "입력 예시: 810929 → 81년 09월 29일";
+
       } catch (err) {
-        console.error("Lead submission error:", err);
+
         showToast("일시적인 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
       } finally {
         submitBtn.disabled = false;
